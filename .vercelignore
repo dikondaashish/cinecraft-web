@@ -1,0 +1,9 @@
+.taste-skill
+.ig-src
+.photo-src
+shots
+.next
+node_modules
+*.tsbuildinfo
+.env*
+!.env.example
