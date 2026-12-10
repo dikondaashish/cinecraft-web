@@ -191,3 +191,22 @@
   .fan { --w: 196px; --step: 226px; }
   .fan__card--1, .fan__card--5 { display: none; }
 }
+
+/* a wide but short window (a laptop with its bars, a browser not maximised): every section and the
+   closing footer keep at least their screens but grow past them when their content needs more, as the
+   kit already does from 640 to 1279. Without this a section held to exactly 100svh lets its content
+   run under the next block (the closing photograph lay over the address and the footer's links). */
+@media (min-width: 1280px) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing {
+    height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
+  }
+  :where(main > :is(section, .section):not(.hero, .section--hero), footer.closing) { display: flex; flex-direction: column; }
+  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container), footer.closing > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+}
+/* the same for the hero from 640 up: at least one screen, and taller on a short window rather than
+   letting the reels' window run into the services under it */
+@media (min-width: 640px) {
+  main > .hero--reels { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  main > .hero--reels > .wrap { flex: 1 0 auto; height: auto; display: flex; flex-direction: column; }
+  main > .hero--reels > .wrap > .hero-text { flex: 1 0 auto; height: auto; }
+}

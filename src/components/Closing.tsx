@@ -1,7 +1,11 @@
 import { site, whatsappLink, telLink, formatPhone } from "@/lib/site";
+import { getService } from "@/lib/services";
 import type { PhotoId } from "@/lib/photos";
 import Img from "./Img";
 import { Arrow } from "./Header";
+
+// the footer's services: the five most asked for, then the link to all thirteen
+const footerServices = ["instagram-reels", "social-media-management", "ad-films", "wedding-photography", "event-photography"].map((slug) => getService(slug)!);
 
 type Props = {
   /** Where "Book a shoot" goes on this page. */
@@ -21,7 +25,7 @@ export default function Closing({
   photoAlt,
   pos,
   heading = "Book a shoot anywhere in Warangal district",
-  line = "Send the date, the place and what you want filmed. We reply with a written quote.",
+  line = "Send the date, the place and what you want shot, on WhatsApp or the form. We reply with a price.",
 }: Props) {
   const wa = whatsappLink();
   const tel = telLink();
@@ -61,11 +65,10 @@ export default function Closing({
             <div className="span-3 start-7 footer__col">
               <h3>Services</h3>
               <ul>
-                <li><a href="/services/wedding-photography">Wedding photography</a></li>
-                <li><a href="/services/pre-wedding-shoots">Pre-wedding shoots</a></li>
-                <li><a href="/services/instagram-reels">Reels</a></li>
-                <li><a href="/services/ad-films">Ad films</a></li>
-                <li><a href="/services/product-photography">Product photography</a></li>
+                {footerServices.map((sv) => (
+                  <li key={sv.slug}><a href={`/services/${sv.slug}`}>{sv.name}</a></li>
+                ))}
+                <li><a href="/services">Every service</a></li>
               </ul>
             </div>
             <div className="span-3 start-10 footer__col">
@@ -100,7 +103,7 @@ export default function Closing({
                 </a>
               )}
             </div>
-            <a className="credits" href="/credits">Photographs via Wikimedia Commons</a>
+            <a className="credits" href="/credits">Photograph credits</a>
           </div>
         </div>
       </div>
