@@ -4,8 +4,8 @@ import Closing from "@/components/Closing";
 import ActionBar from "@/components/ActionBar";
 import Img from "@/components/Img";
 import JsonLd from "@/components/JsonLd";
-import { SplitHero } from "@/components/Blocks";
-import { byGroup, groups, inr, launchOffer, type Service } from "@/lib/services";
+import { PageHead } from "@/components/Blocks";
+import { byGroup, groups, inr, type Service } from "@/lib/services";
 import { alts } from "@/lib/alts";
 import { breadcrumbSchema } from "@/lib/schema";
 
@@ -47,18 +47,16 @@ export default function ServicesPage() {
     <>
       <Header current="services" />
       <main id="top">
-        <SplitHero
+        <PageHead
           h1="Reels, content and shoots in Warangal"
-          lead={`Thirteen things we make for brands, creators and families, from one studio in Krishnapura, Hanmakonda. ${launchOffer}: reels from ${inr(1499)}.`}
-          photo="c-sisters-dance"
-          alt="Two sisters in half-sarees pose for a reel at a family wedding"
+          lead={`Thirteen services for brands, creators and families, from one studio in Hanmakonda. Reels from ${inr(1499)}.`}
           second={{ label: "See the launch prices", href: "/pricing" }}
         />
         {groups.map((g) => (
           <Group key={g.key} id={g.key} heading={g.heading} line={g.line} list={byGroup(g.key)} />
         ))}
       </main>
-      <Closing photo="f44684748" photoAlt="Hands with fresh mehndi resting on a silk sari" />
+      <Closing />
       <ActionBar />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])} />
     </>

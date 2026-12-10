@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import Closing from "@/components/Closing";
 import ActionBar from "@/components/ActionBar";
 import JsonLd from "@/components/JsonLd";
-import { SplitHero, PhotoGrid } from "@/components/Blocks";
+import { PageHead, PhotoGrid } from "@/components/Blocks";
 import { breadcrumbSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
@@ -20,11 +20,9 @@ export default function WorkPage() {
     <>
       <Header current="work" />
       <main id="top">
-        <SplitHero
+        <PageHead
           h1="Our shoots in Warangal and Hanmakonda"
-          lead="Weddings, functions, reels and products, many of them stills from reels we shot and sent the same day. Every photograph links to the service behind it."
-          photo="c-couple-garlands"
-          alt="A Telugu bride and groom in garlands after the wedding ritual"
+          lead="Weddings, functions, reels and products. Many are stills from reels we delivered the same day."
           second={films ? { label: "Watch our films", href: films } : { label: "See the services", href: "/services" }}
         />
         <PhotoGrid
@@ -93,7 +91,7 @@ export default function WorkPage() {
           ]}
         />
       </main>
-      <Closing photo="f156140521" photoAlt="A camera on a three-axis gimbal, ready for a shoot" />
+      <Closing />
       <ActionBar />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Work", path: "/work" }])} />
     </>

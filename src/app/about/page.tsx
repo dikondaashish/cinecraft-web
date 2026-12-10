@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import Closing from "@/components/Closing";
 import ActionBar from "@/components/ActionBar";
 import JsonLd from "@/components/JsonLd";
-import { SplitHero, ListWithPhoto } from "@/components/Blocks";
+import { PageHead, ListWithPhoto } from "@/components/Blocks";
 import { breadcrumbSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
@@ -19,11 +19,9 @@ export default function AboutPage() {
     <>
       <Header current="about" />
       <main id="top">
-        <SplitHero
+        <PageHead
           h1="The studio in Krishnapura, Hanmakonda"
-          lead="Cinecraft Media makes reels and digital content for brands, creators and events, and shoots weddings and family functions across Warangal district: on iPhone or cinema camera, delivered the same day."
-          photo="c-event-dance"
-          alt="Women in silk sarees dance in a decorated function hall, filmed by Cinecraft Media"
+          lead="Reels and content for brands, creators and events, and weddings across Warangal. Shot on iPhone or cinema camera, delivered the same day."
           second={{ label: "See our work", href: "/work" }}
         />
         <ListWithPhoto
@@ -53,7 +51,7 @@ export default function AboutPage() {
           link={{ label: "Get directions to the studio", href: site.address.mapsUrl }}
         />
       </main>
-      <Closing photo="f146005004" photoAlt="Brass vessels and a kalash laid out for a ritual" />
+      <Closing />
       <ActionBar />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About", path: "/about" }])} />
     </>

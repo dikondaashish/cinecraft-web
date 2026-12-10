@@ -6,57 +6,37 @@ import { Arrow } from "./Header";
 
 const half = "(min-width: 1440px) 628px, (min-width: 1024px) 44vw, calc(100vw - 48px)";
 
-/** The dealt split hero: words on five columns, the photograph from the split line to the right line. */
-export function SplitHero({
+/** The head of an inner page: centred words and two buttons, no photograph (the home page's look). */
+export function PageHead({
   h1,
   lead,
-  photo,
-  alt,
-  pos,
   book = "/contact#book",
   second,
-  float,
+  kicker,
 }: {
   h1: string;
   lead: ReactNode;
-  photo: PhotoId;
-  alt: string;
-  pos?: string;
   book?: string;
   second?: { label: string; href: string };
-  float?: { tag: string; value: string; title: string };
+  /** A short line over the heading, such as the starting price. */
+  kicker?: string;
 }) {
   return (
-    <section className="hero hero--split" data-enter aria-labelledby="hero-h">
-      <div className="wrap">
-        <div className="hero-text grid hero__grid">
-          <div className="hero__text span-6">
-            <h1 id="hero-h">{h1}</h1>
-            <p className="hero__lead">{lead}</p>
-            <div className="btn-row">
-              <a className="btn btn--primary" href={book}>
-                Book a shoot
-                <Arrow />
-              </a>
-              {second && (
-                <a className="btn btn--secondary" href={second.href}>
-                  {second.label}
-                </a>
-              )}
-            </div>
-          </div>
-          <div className="hero__media span-6 start-7">
-            <Img id={photo} alt={alt} sizes={half} priority pos={pos} />
-            {float && (
-              <div className="ly-float">
-                <div className="ly-float__row">
-                  <span className="ly-live">{float.tag}</span>
-                  <span>{float.value}</span>
-                </div>
-                <div className="ly-float__title">{float.title}</div>
-              </div>
-            )}
-          </div>
+    <section className="s-pagehead" aria-labelledby="hero-h">
+      <div className="s-wrap">
+        {kicker && <p className="s-kicker">{kicker}</p>}
+        <h1 id="hero-h">{h1}</h1>
+        <p className="s-lead">{lead}</p>
+        <div className="s-btns">
+          <a className="btn btn--primary" href={book}>
+            Book a shoot
+            <Arrow />
+          </a>
+          {second && (
+            <a className="btn btn--secondary" href={second.href}>
+              {second.label}
+            </a>
+          )}
         </div>
       </div>
     </section>

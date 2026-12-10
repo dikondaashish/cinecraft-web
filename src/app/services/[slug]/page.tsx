@@ -4,7 +4,7 @@ import Header from "@/components/Header";
 import Closing from "@/components/Closing";
 import ActionBar from "@/components/ActionBar";
 import JsonLd from "@/components/JsonLd";
-import { SplitHero, ListWithPhoto, PhotoPair, FaqSection } from "@/components/Blocks";
+import { PageHead, ListWithPhoto, PhotoPair, FaqSection } from "@/components/Blocks";
 import { services, getService, inr } from "@/lib/services";
 import { serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/schema";
 import { largest, type PhotoId } from "@/lib/photos";
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
 
 
 
-// a closing photograph the page has not shown above
+// a photograph for the questions the page has not shown above
 const closers: { id: PhotoId; alt: string }[] = [
   { id: "f44684748", alt: "Hands with fresh mehndi resting on a silk sari" },
   { id: "f146005004", alt: "Brass vessels and a kalash laid out for a ritual" },
@@ -52,19 +52,17 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   if (!s) notFound();
 
   const used = new Set<PhotoId>([s.hero, s.includesPhoto, ...s.pair.photos]);
-  const [faqPhoto, close] = closers.filter((c) => !used.has(c.id));
+  const [faqPhoto] = closers.filter((c) => !used.has(c.id));
 
   return (
     <>
       <Header current="services" />
       <main id="top">
-        <SplitHero
+        <PageHead
           h1={s.h1}
           lead={s.lead}
-          photo={s.hero}
-          alt={s.heroAlt}
           second={{ label: "See the packages", href: "#packages" }}
-          float={{ tag: "From", value: `${inr(s.from)}${s.fromUnit ? ` ${s.fromUnit}` : ""}`, title: s.name }}
+          kicker={`From ${inr(s.from)}${s.fromUnit ? ` ${s.fromUnit}` : ""}`}
         />
 
         <ListWithPhoto
@@ -110,7 +108,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
         <FaqSection faqs={s.faqs} heading={`Questions about ${s.name.toLowerCase()}`} photo={faqPhoto.id} alt={faqPhoto.alt} />
       </main>
-      <Closing photo={close.id} photoAlt={close.alt} heading={`Book ${s.name.toLowerCase()} in Warangal`} />
+      <Closing heading={`Book ${s.name.toLowerCase()} in Warangal`} />
       <ActionBar />
       <JsonLd
         data={[
