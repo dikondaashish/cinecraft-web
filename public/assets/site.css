@@ -1,0 +1,193 @@
+/* Page CSS: only what sits inside a visual or a block the kit has no class for.
+   Tokens, grid, buttons, sections and type all come from system.css and layout.css. */
+
+/* the work grid: a picture wall of six linked photographs in three shapes (work-grid__item--wide,
+   --mid, --narrow; Blocks.tsx deals them in order). Desktop: two rows of one height, the tiles 5, 4
+   and 3 columns wide over 3, 4 and 5. Tablet and phone: two columns, each wide tile two rows tall on
+   alternate sides, the other four tiles beside them. */
+.work-grid .frame { --ratio: 66.67%; }
+@media (min-width: 1024px) {
+  .wrap:has(> .work-grid) { container-type: inline-size; }
+  .work-grid { grid-auto-rows: calc(100cqw * 0.205); }
+  .work-grid > .frame { --ratio: 0px; }
+  .work-grid > .work-grid__item--wide { grid-column: span 5; }
+  .work-grid > .work-grid__item--mid { grid-column: span 4; }
+  .work-grid > .work-grid__item--narrow { grid-column: span 3; }
+}
+@media (max-width: 1023px) {
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; }
+  .work-grid > .frame { grid-column: auto; --ratio: 55%; }
+  .work-grid > .work-grid__item--wide { grid-row: span 2; --ratio: 0px; }
+  .work-grid > .frame:nth-child(6n+1) { grid-column: 1; }
+  .work-grid > .frame:is(:nth-child(6n+4), :nth-child(6n+5)) { grid-column: 1; }
+  .work-grid > .frame:nth-child(6n) { grid-column: 2; }
+}
+@media (max-width: 639px) {
+  .work-grid > .frame { --ratio: 62%; }
+  .work-grid > .work-grid__item--wide { --ratio: 0px; }
+}
+
+/* a list of prices under a small group name */
+.price-group { font: 500 var(--t-label)/1.4 var(--font-text); color: var(--muted); margin: 0 0 var(--s-4); }
+
+/* rows whose name is a link: the link keeps the row's name look */
+.rows a.rows__name { color: inherit; text-decoration: none; }
+.rows a.rows__name:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* the booking split: the studio's address and photograph on the left, the form on its card on the right */
+.book__address { font-style: normal; }
+@media (max-width: 1023px) { .book__photo.frame--fill { height: auto; --ratio: 56%; margin-top: var(--s-6); } }
+.book__card { background: var(--p-surface); border-radius: var(--r-lg); padding: var(--s-6); }
+@media (max-width: 639px) { .book__card { padding: var(--s-5); } }
+
+/* footer contact links on one line */
+.footer__contacts { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); margin: 0; }
+/* a phone or tablet: the four contact links in two columns on the grid's halves */
+@media (max-width: 1023px) { .footer__contacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); } .footer__contacts .link { justify-self: start; } }
+.footer .socials { display: flex; gap: var(--s-5); }
+
+/* service page: two photographs side by side */
+.pair .frame { --ratio: 75%; }
+
+/* legal and credits pages */
+.prose { max-width: 68ch; display: grid; gap: var(--s-4); }
+.prose h2 { font-size: var(--t-h3); margin-top: var(--s-6); }
+.prose ul { padding-left: 1.2em; display: grid; gap: var(--s-2); }
+
+/* the questions' photograph on the split's right column: 4:3 when stacked, nearly square beside the
+   answers on a desktop so it reaches the section's foot */
+.faq__photo { --ratio: 75%; }
+@media (min-width: 1024px) { .faq__photo { --ratio: 92%; } }
+/* the questions are set in the display face, like every other title on the page */
+.faq .faq__item > h3 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-lead); line-height: 1.35; }
+
+/* a phone: a row's linked name is a 44px tap target */
+@media (max-width: 639px) { .rows a.rows__name { display: inline-flex; align-items: center; min-height: 44px; } }
+
+/* a phone: the services list and the booking form never shrink below what they hold, and their
+   photograph takes what the two screens leave under them (at least 220px) */
+@media (max-width: 639px) {
+  #book > .wrap { display: flex; flex-direction: column; }
+  #book .book__photo.frame--fill { flex: 1 0 auto; height: auto; min-height: 220px; --ratio: 0px; }
+}
+
+/* the studio's original logo in the bar (public/brand/logo.webp, white and red on the dark bar) */
+.nav__logo img.logo__img { height: 46px; width: auto; }
+@media (max-width: 639px) { .nav__logo img.logo__img { height: 38px; } }
+
+/* the WhatsApp button: WhatsApp's own mark before the words */
+.btn--wa { gap: 8px; }
+.btn--wa img { width: 18px; height: 18px; flex: none; }
+
+/* the pause button of every looping film: a 44px disc on the film's corner */
+.film__pause {
+  position: absolute; z-index: 3; width: 44px; height: 44px; border-radius: 50%; padding: 0; cursor: pointer;
+  display: grid; place-items: center; color: #fff; background: rgb(0 0 0 / .6); border: 1px solid rgb(255 255 255 / .35);
+}
+.film__pause svg { width: 16px; height: 16px; }
+.film__pause:hover { background: rgb(0 0 0 / .8); }
+
+/* the reels wall: four of the studio's reels as 9:16 cards, each on its Instagram cover; the reel's
+   six-second clip plays while the pointer or focus is on it, and the card opens the reel on Instagram */
+.reels { list-style: none; margin: 0; padding: 0; }
+.reel { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); color: #fff; }
+.reel__cover, .reel__clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel__clip { opacity: 0; transition: opacity 250ms var(--ease, ease); }
+.reel.is-playing .reel__clip { opacity: 1; }
+.reel__play {
+  position: absolute; left: 14px; bottom: 14px; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; background: rgb(0 0 0 / .6); border: 1px solid rgb(255 255 255 / .3);
+  transition: background 200ms var(--ease, ease);
+}
+.reel__play svg { width: 16px; height: 16px; }
+.reel:is(:hover, :focus-visible) .reel__play { background: var(--p-action); border-color: transparent; }
+@media (max-width: 1023px) {
+  .reels { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .reels > li { grid-column: auto; }
+}
+/* a tablet: the four reels two by two, cut square, so they fill the screen */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reel { aspect-ratio: 1 / 1; }
+}
+@media (max-width: 639px) {
+  .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reel { aspect-ratio: 4 / 5; }
+  .reel__play { width: 36px; height: 36px; left: 10px; bottom: 10px; }
+}
+
+/* the footer's social marks are drawn in near-black: turned white on the dark page */
+.footer .socials img { filter: invert(1); }
+
+/* the hero: the centred words, then the studio's reels stood up in a row in the window under them
+   like phones on a table, the middle one playing. The cards are sized from the window's width; the
+   outer ones sit lower, so the row reads as an arc, and the window's fade takes their feet. */
+.hero--reels .hero__window { background: var(--p-surface); border: 1px solid rgb(255 255 255 / .06); container-type: inline-size; }
+.pill__bolt { display: inline-flex; align-items: center; gap: 6px; }
+.pill__bolt svg { width: 14px; height: 14px; color: var(--p-accent); }
+.fan { --w: clamp(112px, 15cqw, 204px); --step: calc(var(--w) * 1.14); position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.fan__card { position: absolute; left: 50%; top: calc(var(--s-6) + var(--lift, 0px)); width: var(--w); aspect-ratio: 9 / 16;
+  translate: calc(-50% + var(--x, 0px)) 0; }
+.fan__card--1 { --x: calc(var(--step) * -2); --lift: 44px; }
+.fan__card--2 { --x: calc(var(--step) * -1); --lift: 16px; }
+.fan__card--3 { z-index: 1; width: calc(var(--w) * 1.12); top: calc(var(--s-6) - 12px); }
+.fan__card--4 { --x: var(--step); --lift: 16px; }
+.fan__card--5 { --x: calc(var(--step) * 2); --lift: 44px; }
+.fan__frame { position: relative; display: block; height: 100%; border-radius: 22px; overflow: hidden; background: #000;
+  border: 1px solid rgb(255 255 255 / .12); transition: transform 320ms var(--ease, ease), border-color 320ms var(--ease, ease); }
+.fan__card--3 > .fan__frame { border-color: var(--p-accent); }
+.fan__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fan__live { position: absolute; left: 12px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: var(--p-accent); box-shadow: 0 0 0 3px rgb(0 0 0 / .45); }
+.fan__pause.film__pause { top: 8px; right: 8px; width: 44px; height: 44px; }
+/* once on load the cards rise into place, the middle one first, then outwards (the window itself
+   settles with the hero's entrance); never under reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) .fan__card { animation: fan-rise 900ms cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(250ms + var(--d, 0ms)); }
+  .fan__card--2, .fan__card--4 { --d: 120ms; }
+  .fan__card--1, .fan__card--5 { --d: 240ms; }
+}
+@keyframes fan-rise { from { transform: translateY(96px); } to { transform: none; } }
+@media (max-width: 639px) {
+  .fan { --w: 132px; --step: 140px; }
+  .fan__card--1, .fan__card--5 { display: none; }
+  .fan__frame { border-radius: 16px; }
+}
+
+/* the services on the home page: brands on the left, how we shoot and families on the right; each group
+   under its label with the real marks of what it works with, each row a name and a price */
+.price-group--next { margin-top: var(--s-7); }
+.group-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-3); }
+.group-head .price-group { margin: 0; }
+.group-head__icons { display: inline-flex; align-items: center; gap: var(--s-4); }
+.rows--tight > li { padding-block: 10px; row-gap: 0; }
+
+/* the three launch packages on the light band: the middle one outlined in the brand red */
+.plan h3 a { color: inherit; text-decoration: none; }
+@media (max-width: 639px) { .plan h3 a { display: inline-flex; align-items: center; min-height: 44px; } }
+.plan__pic { position: relative; aspect-ratio: 16 / 6; margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 0; border-radius: var(--r-lg) var(--r-lg) 0 0; overflow: hidden; }
+.plan__pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale 400ms var(--ease, ease); }
+.plan:hover .plan__pic img { scale: 1.03; }
+.plan h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.plan { position: relative; }
+.plan > .plan__badge { align-self: flex-start; margin: 0 0 calc(-1 * var(--s-2)); padding: 4px 12px; border-radius: 999px; font: 600 12px/1.2 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: #fff; background: #c8090d; max-width: none; }
+.plan__list { list-style: none; margin: 0; padding: var(--s-4) 0 0; border-top: 1px solid var(--line); display: grid; gap: var(--s-3); }
+.plan__list li { position: relative; padding-left: 26px; font-size: var(--t-body); }
+.plan__list li::before { content: ""; position: absolute; left: 0; top: .2em; width: 16px; height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23c8090d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ground-inverse .card--plan.is-featured { border-color: var(--p-inv-accent); box-shadow: inset 0 0 0 1px var(--p-inv-accent); }
+@media (max-width: 1023px) { .plans > .plan { grid-column: auto / span 12; } }
+@media (min-width: 640px) and (max-width: 1023px) { .plans > .plan { grid-column: auto / span 4; } }
+@media (max-width: 639px) { .hero--reels .pill .muted { display: none; } }
+/* a phone: the brands list is names and prices only, so the services fill two screens; the package
+   photographs lower */
+@media (max-width: 639px) {
+  #services .span-6:not(.start-7) .rows--tight > li > p { display: none; }
+  #services .span-6:not(.start-7) .rows--tight > li { padding-block: 6px; align-items: center; }
+  .plan__pic { aspect-ratio: 16 / 5; }
+  .plan__list { gap: var(--s-2); }
+}
+/* a tablet: three larger reels in the hero's window */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .fan { --w: 196px; --step: 226px; }
+  .fan__card--1, .fan__card--5 { display: none; }
+}
