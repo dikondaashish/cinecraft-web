@@ -15,7 +15,7 @@ export default function Privacy() {
       <h2>What we collect</h2>
       <p>When you send the booking form we receive your name, phone number, the service, the date, the venue and anything you write in the last box. We use them only to reply to you and to prepare your quote.</p>
       <h2>Where it goes</h2>
-      <p>The form is delivered to our team by email or to our booking sheet. We do not sell or share your details with anyone else, and we do not add you to a mailing list.</p>
+      <p>The form opens WhatsApp with your details written out, and they reach us when you tap Send. A copy may also come to our email. We do not sell or share your details with anyone else, and we do not add you to a mailing list.</p>
       <h2>How long we keep it</h2>
       <p>We keep enquiries only as long as we need them to reply and to keep a record of your booking. Ask us and we delete yours.</p>
       <h2>Cookies</h2>

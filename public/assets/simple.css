@@ -209,3 +209,64 @@ main > section.s-pagehead[class]::before {
 }
 /* the footer's phone and email: plain lines, no rules under them */
 .s-foot__contact a { align-self: flex-start; border: 0; text-decoration: none; }
+
+/* ---- inner pages ---- */
+/* inner pages share the home page's glow, so the page head keeps none of its own */
+main.s-home > section.s-pagehead::before { display: none; }
+main.s-home > section.s-pagehead + section.s-sec { padding-top: 32px; border-top: 0; }
+main.s-home > section.s-sec--tight + section.s-sec { border-top: 0; }
+
+/* text cards that are not links, and a two-column set */
+.s-services--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.s-cardbox {
+  display: flex; flex-direction: column; height: 100%; padding: 28px; border-radius: 20px;
+  background: var(--p-surface); border: 1px solid rgb(255 255 255 / .06);
+}
+.s-cardbox h3 { margin-top: 0; }
+.s-services .s-num + h3 { margin-top: 28px; }
+.s-services a > h3:first-child { margin-top: 0; }
+.s-services--2 h3, .s-cardbox h3 { font-size: 21px; }
+
+/* one wide photograph */
+.s-photo { aspect-ratio: 16 / 8; border-radius: 28px; overflow: hidden; background: var(--p-surface); }
+.s-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* a package card that carries one line instead of a list */
+.s-plans--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; margin-inline: auto; }
+.s-plan__detail { margin: 20px 0 32px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / .08); color: var(--p-muted); font-size: 16px; line-height: 1.5; }
+
+/* pricing: one card per service, its packages as lines */
+.s-pricegrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.s-pricecard { padding: 28px; border-radius: 20px; background: var(--p-surface); border: 1px solid rgb(255 255 255 / .06); }
+.s-pricecard h3 { font-size: 21px; font-weight: 600; letter-spacing: -.02em; }
+.s-pricecard h3 a { color: inherit; text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
+.s-pricecard h3 a:hover { color: var(--p-accent); }
+.s-pricecard ul { list-style: none; padding: 0; margin: 8px 0 0; }
+.s-pricecard li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-top: 1px solid rgb(255 255 255 / .08); font-size: 16px; }
+.s-pricecard li span { color: var(--p-muted); }
+.s-pricecard li strong { font-weight: 600; white-space: nowrap; }
+.s-pricecard li small { font-size: 13px; font-weight: 400; color: var(--p-muted); }
+
+/* the work page: one grid of the studio's own frames */
+.s-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 0; }
+.s-gallery a { display: block; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; background: var(--p-surface); }
+.s-gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.s-gallery a:hover img { transform: scale(1.03); }
+
+/* text pages */
+main.s-home > section.s-prose { padding: calc(var(--nav, 72px) + 96px) 0 96px; }
+.s-prose h1 { font-size: clamp(36px, 4vw, 56px); line-height: 1.05; letter-spacing: -.04em; font-weight: 600; text-align: center; margin-bottom: 48px; }
+
+@media (max-width: 1023px) {
+  .s-pricegrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 639px) {
+  .s-services--2, .s-plans--2 { grid-template-columns: 1fr; }
+  .s-cardbox { padding: 20px 22px; border-radius: 16px; }
+  .s-photo { aspect-ratio: 4 / 5; border-radius: 20px; }
+  .s-pricecard { padding: 22px; }
+  .s-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .s-gallery a { border-radius: 16px; }
+  main.s-home > section.s-prose { padding: calc(var(--nav, 64px) + 56px) 0 64px; }
+  main.s-home > section.s-pagehead + section.s-sec { padding-top: 16px; }
+}

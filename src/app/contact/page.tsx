@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Closing from "@/components/Closing";
-import BookSection from "@/components/BookSection";
 import ActionBar from "@/components/ActionBar";
 import JsonLd from "@/components/JsonLd";
-import { PageHead, FaqSection } from "@/components/Blocks";
+import { PageHead } from "@/components/Blocks";
+import { Sec, Cards, FaqList, BookCard } from "@/components/Simple";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { homeFaqs } from "@/lib/faq";
-import { site } from "@/lib/site";
+import { site, whatsappLink, telLink, formatPhone } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Cinecraft Media | Book a Shoot in Hanmakonda, Warangal",
@@ -17,20 +17,37 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  const wa = whatsappLink();
+  const tel = telLink();
   return (
     <>
       <Header current="contact" book="#book" />
-      <main id="top">
+      <main id="top" className="s-home">
         <PageHead
           h1="Talk to us"
           lead={`Our studio is in Krishnapura, ${site.address.locality}. Send your date and venue, and we reply with a price.`}
           book="#book"
           second={{ label: "Get directions", href: site.address.mapsUrl }}
         />
-        <BookSection photo="f25511081" alt="A cinema camera with a wide lens, rigged for a shoot" />
-        <FaqSection faqs={homeFaqs} photo="f44684748" alt="Hands with fresh mehndi resting on a silk sari" />
+        <section className="s-sec s-sec--tight" aria-label="Ways to reach us">
+          <div className="s-wrap">
+            <Cards
+              items={[
+                ...(wa ? [{ title: "WhatsApp", line: "The quickest way. Send the date and the place.", href: wa }] : []),
+                ...(tel ? [{ title: "Call", line: formatPhone(site.phone), href: tel }] : []),
+                { title: "Visit", line: `Krishnapura, ${site.address.locality}. Message us first.`, href: site.address.mapsUrl },
+              ]}
+            />
+          </div>
+        </section>
+        <Sec id="book" kicker="Book" heading="Lock in your shoot." lead="Fill this in and WhatsApp opens with your request. Tap Send and we reply with a price." narrow>
+          <BookCard />
+        </Sec>
+        <Sec id="faq" kicker="Questions" heading="Before you book." narrow>
+          <FaqList faqs={homeFaqs} />
+        </Sec>
       </main>
-      <Closing book="#book" heading="Or visit the studio in Krishnapura" line="Message us first so the right person is there to show you albums and films." />
+      <Closing book="#book" cta={false} />
       <ActionBar book="#book" />
       <JsonLd data={[faqSchema(homeFaqs), breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])]} />
     </>

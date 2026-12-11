@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Closing from "@/components/Closing";
 import ActionBar from "@/components/ActionBar";
-import Img from "@/components/Img";
 import JsonLd from "@/components/JsonLd";
 import { PageHead } from "@/components/Blocks";
-import { byGroup, groups, inr, type Service } from "@/lib/services";
-import { alts } from "@/lib/alts";
+import { Sec, Cards } from "@/components/Simple";
+import { byGroup, groups, inr } from "@/lib/services";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
@@ -16,44 +15,28 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
 };
 
-function Group({ id, heading, line, list }: { id: string; heading: string; line: string; list: Service[] }) {
-  return (
-    <section className="section" id={id} style={list.length > 4 ? { ["--h" as string]: 2 } : undefined} aria-labelledby={`${id}-h`}>
-      <div className="wrap">
-        <div className="section-head">
-          <h2 id={`${id}-h`}>{heading}</h2>
-          <p>{line}</p>
-        </div>
-        <div className="grid">
-          {list.map((s) => (
-            <a key={s.slug} className="tile tile--portrait service-tile span-3" href={`/services/${s.slug}`}>
-              <div className="tile__media">
-                <Img id={s.hero} alt={alts[s.hero] || s.heroAlt} sizes="(min-width: 1440px) 302px, (min-width: 640px) 22vw, calc(50vw - 30px)" />
-              </div>
-              <div className="tile__head">
-                <h3>{s.name}</h3>
-              </div>
-              <p className="tile__facts">from {inr(s.from)}{s.fromUnit ? ` ${s.fromUnit}` : ""}</p>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export default function ServicesPage() {
   return (
     <>
       <Header current="services" />
-      <main id="top">
+      <main id="top" className="s-home">
         <PageHead
           h1="Reels, content and shoots in Warangal"
           lead={`Thirteen services for brands, creators and families, from one studio in Hanmakonda. Reels from ${inr(1499)}.`}
           second={{ label: "See the launch prices", href: "/pricing" }}
         />
         {groups.map((g) => (
-          <Group key={g.key} id={g.key} heading={g.heading} line={g.line} list={byGroup(g.key)} />
+          <Sec key={g.key} id={g.key} kicker={g.label} heading={g.heading} dim={g.dim}>
+            <Cards
+              numbered
+              items={byGroup(g.key).map((s) => ({
+                title: s.name,
+                line: s.listLine,
+                note: `From ${inr(s.from)}${s.fromUnit ? ` ${s.fromUnit}` : ""}`,
+                href: `/services/${s.slug}`,
+              }))}
+            />
+          </Sec>
         ))}
       </main>
       <Closing />

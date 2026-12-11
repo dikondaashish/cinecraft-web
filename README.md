@@ -63,9 +63,9 @@ The colours are the `tokens` block in `src/app/layout.tsx`.
   with the tagline) and makes the app icons (`public/apple-icon.png`, `icon-192.png`, `icon-512.png`).
   The browser-tab icon `public/icon.svg` is the camera mark redrawn, because the logo's words cannot be
   read at tab size. Send an SVG or AI file of the logo for the sharpest result.
-- **Videos:** the reel playing in the hero and the reels wall are your own Instagram reels. The originals
-  are kept in `.ig-src/` (not served). `sh scripts/build-media.sh` (needs ffmpeg) makes the small web
-  versions in `public/media/`. To show a new reel, download it into `.ig-src/<id>.mp4` and `.jpg`,
+- **Reels:** the site plays no video. The home page shows covers of your own Instagram reels that open
+  them on Instagram. The originals are kept in `.ig-src/` (not served). `sh scripts/build-media.sh` (needs
+  ffmpeg) makes the covers in `public/media/` (delete the .mp4 files it also writes if you do not use them). To show a new reel, download it into `.ig-src/<id>.mp4` and `.jpg`,
   add it to that script and to `src/lib/reels.ts`.
 - **Contacts:** the Call/WhatsApp number (+91 63041 23770) and email come from your Instagram posts;
   change them in `.env` (see `.env.example`) or in `src/lib/site.ts`.

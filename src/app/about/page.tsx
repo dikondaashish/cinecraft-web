@@ -3,7 +3,8 @@ import Header from "@/components/Header";
 import Closing from "@/components/Closing";
 import ActionBar from "@/components/ActionBar";
 import JsonLd from "@/components/JsonLd";
-import { PageHead, ListWithPhoto } from "@/components/Blocks";
+import { PageHead } from "@/components/Blocks";
+import { Sec, Cards } from "@/components/Simple";
 import { breadcrumbSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
@@ -18,38 +19,35 @@ export default function AboutPage() {
   return (
     <>
       <Header current="about" />
-      <main id="top">
+      <main id="top" className="s-home">
         <PageHead
-          h1="The studio in Krishnapura, Hanmakonda"
+          h1="A small studio in Hanmakonda"
           lead="Reels and content for brands, creators and events, and weddings across Warangal. Shot on iPhone or cinema camera, delivered the same day."
           second={{ label: "See our work", href: "/work" }}
         />
-        <ListWithPhoto
-          id="how"
-          heading="How we work"
-          line="The same way for a wedding as for a 30-second ad."
-          rows={[
-            { name: "One team, start to finish", line: "The people who plan your shoot are the people who film and edit it." },
-            { name: "A written quote first", line: "Hours, people and what you get, agreed before you pay an advance." },
-            { name: "Same-day reels", line: "A reel edited at the venue and sent before the function ends." },
-            { name: "Local places, local words", line: "We know the halls, the temples and the rituals, in Telugu and English." },
-          ]}
-          photo="c-blessing"
-          alt="Family members bless a Telugu bride and groom on the wedding stage"
-        />
-        <ListWithPhoto
-          id="where"
-          heading="Where we shoot"
-          line="No travel charge inside Hanmakonda, Warangal and Kazipet."
-          rows={[
-            { name: "Around the studio", line: site.localities.slice(0, 6).join(", ") },
-            { name: "Warangal district", line: "Kazipet, Hasanparthy, Narsampet, Parkal, Mulugu and Bhupalpally" },
-            { name: "Across Telangana", line: "Jangaon, Karimnagar, Khammam, Mahabubabad and Hyderabad" },
-          ]}
-          photo="f21591389"
-          alt="The carved walls of the Thousand Pillar Temple in Hanmakonda"
-          link={{ label: "Get directions to the studio", href: site.address.mapsUrl }}
-        />
+        <Sec id="how" kicker="How we work" heading="Simple, start to finish.">
+          <Cards
+            cols={2}
+            items={[
+              { title: "One team", line: "The people who plan your shoot are the people who film and edit it." },
+              { title: "A written quote first", line: "Hours, people and what you get, agreed before you pay." },
+              { title: "Same-day reels", line: "Edited at the venue and sent before the day ends." },
+              { title: "We know the place", line: "The halls, the temples and the rituals, in Telugu and English." },
+            ]}
+          />
+        </Sec>
+        <Sec id="where" kicker="Where we shoot" heading="Across Warangal." dim="And beyond." lead="No travel charge inside Hanmakonda, Warangal and Kazipet.">
+          <Cards
+            items={[
+              { title: "Around the studio", line: site.localities.slice(0, 6).join(", ") },
+              { title: "Warangal district", line: "Kazipet, Hasanparthy, Narsampet, Parkal, Mulugu and Bhupalpally" },
+              { title: "Across Telangana", line: "Jangaon, Karimnagar, Khammam, Mahabubabad and Hyderabad" },
+            ]}
+          />
+          <p className="s-more">
+            <a className="link" href={site.address.mapsUrl} rel="noopener" target="_blank">Get directions to the studio</a>
+          </p>
+        </Sec>
       </main>
       <Closing />
       <ActionBar />

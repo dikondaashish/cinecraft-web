@@ -78,7 +78,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="stylesheet" href="/assets/icons/icon.css" />
         <style dangerouslySetInnerHTML={{ __html: tokens }} />
         <link rel="stylesheet" href="/assets/site.css?v=3" />
-        <link rel="stylesheet" href="/assets/simple.css?v=3" />
+        <link rel="stylesheet" href="/assets/simple.css?v=4" />
         <script dangerouslySetInnerHTML={{ __html: boot }} />
         <link rel="modulepreload" href="/assets/moments/moments.js" />
         <link rel="modulepreload" href="/assets/moments/lib.js" />

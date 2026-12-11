@@ -3,8 +3,9 @@ import Header from "@/components/Header";
 import Closing from "@/components/Closing";
 import ActionBar from "@/components/ActionBar";
 import JsonLd from "@/components/JsonLd";
-import { PageHead, FaqSection } from "@/components/Blocks";
-import { getService, byGroup, inr, type Service, type Faq } from "@/lib/services";
+import { PageHead } from "@/components/Blocks";
+import { Sec, FaqList } from "@/components/Simple";
+import { byGroup, inr, type Service, type Faq } from "@/lib/services";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
@@ -21,47 +22,36 @@ const pricingFaqs: Faq[] = [
   { q: "Is there a travel charge?", a: "Not inside Hanmakonda, Warangal and Kazipet. Further out, travel and stay are added to the quote." },
 ];
 
-function Block({ s }: { s: Service }) {
+function PriceCard({ s }: { s: Service }) {
   return (
-    <div className="price-block">
+    <article className="s-pricecard">
       <h3>
         <a href={`/services/${s.slug}`}>{s.name}</a>
       </h3>
-      <ul className="rows">
+      <ul>
         {s.packages.map((p) => (
           <li key={p.name}>
-            <span className="rows__name">{p.name}</span>
-            <p>{p.detail}</p>
-            <span className="rows__value" data-assumed="">
+            <span>{p.name}</span>
+            <strong data-assumed="">
               {inr(p.price)}
-              {p.unit ? ` ${p.unit}` : ""}
-            </span>
+              {p.unit ? <small> {p.unit}</small> : null}
+            </strong>
           </li>
         ))}
       </ul>
-    </div>
+    </article>
   );
 }
 
-function Group({ id, heading, slugs }: { id: string; heading: string; slugs: string[] }) {
-  const list = slugs.map((s) => getService(s)!);
+function Group({ id, kicker, heading, list }: { id: string; kicker: string; heading: string; list: Service[] }) {
   return (
-    <section className="section" id={id} style={{ ["--h" as string]: 2 }} aria-labelledby={`${id}-h`}>
-      <div className="wrap">
-        <div className="section-head">
-          <h2 id={`${id}-h`}>
-            {heading}. <span className="muted">Launch prices, GST extra.</span>
-          </h2>
-        </div>
-        <div className="grid grid--top price-grid">
-          {list.map((s) => (
-            <div key={s.slug} className="span-6">
-              <Block s={s} />
-            </div>
-          ))}
-        </div>
+    <Sec id={id} kicker={kicker} heading={heading} dim="GST extra.">
+      <div className="s-pricegrid">
+        {list.map((s) => (
+          <PriceCard key={s.slug} s={s} />
+        ))}
       </div>
-    </section>
+    </Sec>
   );
 }
 
@@ -69,15 +59,17 @@ export default function PricingPage() {
   return (
     <>
       <Header current="pricing" />
-      <main id="top">
+      <main id="top" className="s-home">
         <PageHead
           h1="Launch prices for reels, content and shoots"
           lead={`Reels from ${inr(1499)}, Instagram management from ${inr(9999)} a month, weddings from ${inr(24999)} a day. For our first two months. Found a lower quote? We will beat it.`}
           second={{ label: "Compare the services", href: "/services" }}
         />
-        <Group id="brands" heading="Brands and creators" slugs={byGroup("brands").map((s) => s.slug)} />
-        <Group id="shoots" heading="Shoots and families" slugs={[...byGroup("styles"), ...byGroup("families")].map((s) => s.slug)} />
-        <FaqSection faqs={pricingFaqs} heading="Questions about prices" photo="f44684748" alt="Hands with fresh mehndi resting on a silk sari" />
+        <Group id="brands" kicker="For brands and creators" heading="Content prices." list={byGroup("brands")} />
+        <Group id="shoots" kicker="Shoots and families" heading="Shoot prices." list={[...byGroup("styles"), ...byGroup("families")]} />
+        <Sec id="faq" kicker="Questions" heading="About prices." narrow>
+          <FaqList faqs={pricingFaqs} />
+        </Sec>
       </main>
       <Closing />
       <ActionBar />

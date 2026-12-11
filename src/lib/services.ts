@@ -528,10 +528,10 @@ export const services: Service[] = [
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
 
-export const groups: { key: Service["group"]; heading: string; line: string }[] = [
-  { key: "brands", heading: "For brands and creators", line: "Reels, monthly Instagram content, promos, products, property and events." },
-  { key: "styles", heading: "How we shoot", line: "iPhone for speed, cinema cameras for the big screen, a drone for the view." },
-  { key: "families", heading: "For families", line: "Weddings, pre-wedding shoots, birthdays and anniversaries." },
+export const groups: { key: Service["group"]; label: string; heading: string; dim: string }[] = [
+  { key: "brands", label: "For brands and creators", heading: "Grow on Instagram.", dim: "We make the content." },
+  { key: "styles", label: "How we shoot", heading: "iPhone, camera or drone.", dim: "Pick the look." },
+  { key: "families", label: "For families", heading: "Your big days.", dim: "Kept beautifully." },
 ];
 
 export const byGroup = (key: Service["group"]) => services.filter((s) => s.group === key);

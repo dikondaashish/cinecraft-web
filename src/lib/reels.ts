@@ -1,7 +1,6 @@
 /**
  * The studio's own reels from instagram.com/cinecraft_media1. Each has its Instagram cover
- * (public/media/cover-<id>.webp) and a six-second silent preview (public/media/reel-<id>.mp4),
- * both built by scripts/build-media.sh. To add one: download it to .ig-src/<id>.mp4 and .jpg,
+ * (public/media/cover-<id>.webp), built by scripts/build-media.sh. To add one: download it to .ig-src/<id>.mp4 and .jpg,
  * add it to the script and to this list.
  */
 export type Reel = { id: string; title: string };
