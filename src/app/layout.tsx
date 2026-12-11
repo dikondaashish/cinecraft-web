@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { site, absoluteUrl } from "@/lib/site";
+import { site, absoluteUrl, shareImage } from "@/lib/site";
 import KitScripts from "@/components/KitScripts";
 import JsonLd from "@/components/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
@@ -18,11 +18,11 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en_IN",
     url: absoluteUrl("/"),
-    title: `${site.name}: Photo and film studio in Hanmakonda, Warangal`,
-    description: site.description,
-    images: [{ url: "/media/hero-wide.webp", width: 1280, height: 684, alt: "A bride and groom at their wedding ritual, filmed by Cinecraft Media" }],
+    title: `${site.name}: Creative reels for brands, creators and events`,
+    description: "Professional reels shot in Hanmakonda and Warangal, delivered the same day. From ₹1,499.",
+    images: [shareImage],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", images: [shareImage.url] },
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }], apple: "/apple-icon.png" },
   formatDetection: { telephone: false },
   other: {

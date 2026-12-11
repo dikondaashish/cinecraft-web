@@ -9,8 +9,7 @@ import { Sec, Cards, FaqList } from "@/components/Simple";
 import Img from "@/components/Img";
 import { services, getService, inr } from "@/lib/services";
 import { serviceSchema, faqSchema, breadcrumbSchema } from "@/lib/schema";
-import { largest } from "@/lib/photos";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, shareImage } from "@/lib/site";
 import { alts } from "@/lib/alts";
 
 export function generateStaticParams() {
@@ -33,7 +32,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
       url: absoluteUrl(`/services/${s.slug}`),
       title: s.metaTitle,
       description: s.metaDescription,
-      images: [{ url: largest(s.hero), alt: s.heroAlt }],
+      images: [shareImage],
     },
   };
 }

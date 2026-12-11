@@ -93,3 +93,12 @@ export const formatPhone = (digits: string) =>
     : `+${digits}`;
 
 export const absoluteUrl = (path = "/") => `${site.url}${path === "/" ? "" : path}`;
+
+// the picture WhatsApp and other apps show under a shared link (scripts/build-share.sh makes it)
+export const shareImage = {
+  url: "/share.jpg",
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Cinecraft Media: creative reels for brands, creators and events, delivered the same day",
+};
